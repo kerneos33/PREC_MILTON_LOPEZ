@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porcicultura en Cifras: Perspectivas 2025</title>
+    <!-- Fuentes & Iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #1a1412;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 40px 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Dimensiones exactas de cada diapositiva */
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #fdfbf7; /* Fondo crema elegante */
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px 80px;
+            margin-bottom: 50px; /* Separación para modo scroll */
+            border: 1px solid rgba(141, 74, 56, 0.1);
+        }
+
+        /* Diapositivas Oscuras (Estilo Chocolate) */
+        .slide-dark {
+            background-color: #2e221c !important;
+            color: #f6eee6 !important;
+        }
+
+        /* Títulos de Diapositivas (Continuidad Visual Estricta) */
+        .slide-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #2e221c;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e06a55;
+            padding-bottom: 12px;
+            width: 100%;
+            text-align: left;
+            letter-spacing: -0.5px;
+            z-index: 2;
+        }
+
+        .slide-dark .slide-title {
+            color: #f6eee6 !important;
+            border-bottom-color: #e06a55 !important;
+        }
+
+        /* Área de Contenido Principal con Crecimiento */
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+            z-index: 2;
+        }
+
+        @keyframes pigBounce {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            50% { transform: translateY(-6px) scale(1.02) rotate(2deg); }
+        }
+
+        /* Ubicación estándar de la mascota para evitar colisiones con textos */
+        .pig-mascot {
+            position: absolute;
+            z-index: 10;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+            animation: pigBounce 3.2s ease-in-out infinite;
+        }
+
+        /* El cerdito de la portada es más grande y se ubica al centro-derecha */
+        #pig-s1 {
+            top: 50%;
+            right: 120px;
+            transform: translateY(-50%);
+            width: 180px;
+            height: 180px;
+        }
+
+        /* Todos los demás cerditos se ubican en la esquina superior derecha de forma no intrusiva */
+        .pig-mascot:not(#pig-s1) {
+            top: 32px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+        }
+
+        /* DISEÑO DE DETALLES VECTORIALES DEL CERDITO */
+        .pig-skin { fill: #ffb6c1; stroke: #ff8da1; stroke-width: 2.5; }
+        .pig-dark-skin { fill: #ffa1b5; }
+        .pig-ear-inner { fill: #ff99ad; stroke: #ff8da1; stroke-dasharray: none; }
+        .pig-shadow { fill: rgba(0,0,0,0.06); }
+        .pig-eye { fill: #2e221c; }
+        .pig-cheeks { fill: #ff8da1; opacity: 0.6; }
+        .pig-snout { fill: #ffa1b5; stroke: #ff8da1; stroke-width: 2; }
+        .pig-nostril { fill: #e0627c; }
+
+        /* Slide 1 - Portada */
+        .cover-layout {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            position: relative;
+        }
+        .cover-decor-line {
+            width: 8px;
+            height: 80%;
+            background-color: #e06a55;
+            border-radius: 4px;
+            margin-right: 50px;
+        }
+        .cover-text {
+            max-width: 780px;
+        }
+        .cover-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 68px;
+            line-height: 1.15;
+            color: #f6eee6;
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+        .cover-text p {
+            font-size: 20px;
+            color: #dcd1c4;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Slide 2 - Consumo Hito */
+        .consumo-row {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+            height: 100%;
+        }
+        .metrics-compare-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .metric-card-box {
+            background-color: #3e2f27;
+            border: 2px dashed rgba(224, 106, 85, 0.4);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .metric-card-box.highlighted {
+            background-color: #4c372c;
+            border: 2px solid #e06a55;
+        }
+        .metric-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: #e9c46a;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .metric-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #f6eee6;
+            font-weight: 600;
+        }
+        .metric-tag {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #e06a55;
+            color: #f6eee6;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .consumo-info-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: #e9c46a;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .consumo-info-box p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #dcd1c4;
+            margin-bottom: 20px;
+        }
+
+        /* Slide 3 - Proteínas Lado a Lado (Comparativo 2020 vs 2025) */
+        .proteins-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            height: 100%;
+        }
+        .chart-box-protein {
+            background-color: #fff;
+            border-radius: 16px;
+            border: 1px solid rgba(141, 74, 56, 0.08);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+        .chart-box-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #2e221c;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chart-visual-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            width: 100%;
+            gap: 20px;
+        }
+        .pie-chart-svg {
+            width: 160px;
+            height: 160px;
+            transform: rotate(-90deg);
+        }
+        .protein-legend-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .legend-item-p {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 500;
+            color: #55443d;
+        }
+        .legend-color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        .proteins-footer {
+            text-align: center;
+            font-style: italic;
+            font-size: 14px;
+            color: #8d756c;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        /* Slide 4 - Producción Histórica */
+        .line-chart-area {
+            background-color: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid rgba(141, 74, 56, 0.08);
+        }
+        .chart-footnote {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #8d756c;
+            font-style: italic;
+            text-align: right;
+        }
+
+        /* Slide 5 - Valor de Producción */
+        .bar-chart-area {
+            background-color: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid rgba(141, 74, 56, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .hbar-row {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        .hbar-year {
+            width: 60px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #2e221c;
+        }
+        .hbar-track {
+            flex-grow: 1;
+            height: 32px;
+            background-color: #f7f3ed;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        .hbar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #a04a38, #e06a55);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            transition: width 1s ease-out;
+        }
+
+        /* Slide 6 & 7 - Tablas de Datos */
+        .table-wrapper {
+            background-color: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(141, 74, 56, 0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: #2e221c;
+            color: #f6eee6;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 16px 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .data-table td {
+            padding: 12px 24px;
+            font-size: 15px;
+            color: #4a3e3d;
+            border-bottom: 1px solid #f7f3ed;
+        }
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        .data-table tr:nth-child(even) {
+            background-color: #faf8f5;
+        }
+        .badge-rank {
+            display: inline-block;
+            background-color: #e06a55;
+            color: #fff;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 13px;
+        }
+
+        /* Slide 7 Especial - KPI Cards Extra */
+        .kpi-row-extra {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        .kpi-card-mini {
+            background: linear-gradient(135deg, #2e221c, #4a352b);
+            color: #f6eee6;
+            border-radius: 12px;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #e06a55;
+        }
+        .kpi-mini-text h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #dcd1c4;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .kpi-mini-text .kpi-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #e9c46a;
+        }
+        .kpi-card-mini i {
+            font-size: 32px;
+            color: #e06a55;
+            opacity: 0.8;
+        }
+
+        /* Slide 8 - Consumo Global */
+        .global-cards-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            height: 100%;
+        }
+        .global-card {
+            background-color: #fff;
+            border-radius: 16px;
+            padding: 35px;
+            border: 1px solid rgba(141, 74, 56, 0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+        .global-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: #a04a38;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #f7f3ed;
+            padding-bottom: 12px;
+        }
+        .global-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .global-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+            color: #4a3e3d;
+            border-bottom: 1px dashed #f7f3ed;
+            padding-bottom: 8px;
+        }
+        .global-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .global-list span.country {
+            font-weight: 600;
+        }
+        .global-list span.value {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #2e221c;
+        }
+
+        /* Slide 9 - Proyección */
+        .proyeccion-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+            height: 100%;
+        }
+        .bullets-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .bullet-item-box {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .bullet-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(224, 106, 85, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e06a55;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .bullet-text h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2e221c;
+            margin-bottom: 6px;
+        }
+        .bullet-text p {
+            font-size: 15px;
+            color: #6a5e5d;
+            line-height: 1.5;
+        }
+        .image-right-frame {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            border: 4px solid #fff;
+            height: 420px;
+        }
+        .image-right-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* NAVEGACIÓN COMPONENTES (Sin el molesto indicador numérico) */
+        .presentation-controls {
+            position: fixed;
+            bottom: 25px;
+            background-color: rgba(46, 34, 28, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 10px 18px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #f6eee6;
+            font-size: 18px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .nav-btn:hover {
+            background-color: #e06a55;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Portada (Estilo Oscuro) -->
+    <div class="slide-container slide-dark" id="slide1">
+        <!-- SVG Cerdito en Portada (Grande en la zona libre a la derecha) -->
+        <svg class="pig-mascot" id="pig-s1" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="88" rx="35" ry="8" fill="rgba(0,0,0,0.2)"></ellipse>
+            <path d="M 15,65 Q 8,55 12,45 Q 18,40 14,35" fill="none" stroke="#ff8da1" stroke-width="3" stroke-linecap="round"></path>
+            <ellipse cx="48" cy="58" rx="28" ry="24" class="pig-skin"></ellipse>
+            <circle cx="62" cy="42" r="20" class="pig-skin"></circle>
+            <path d="M 52,24 Q 44,10 49,18 Z" class="pig-ear-inner"></path>
+            <path d="M 69,22 Q 78,8 71,17 Z" class="pig-ear-inner"></path>
+            <circle cx="58" cy="36" r="2.5" class="pig-eye"></circle>
+            <circle cx="69" cy="36" r="2.5" class="pig-eye"></circle>
+            <circle cx="53" cy="43" r="3.5" class="pig-cheeks"></circle>
+            <circle cx="73" cy="43" r="3.5" class="pig-cheeks"></circle>
+            <ellipse cx="65" cy="45" rx="7.5" ry="5.5" class="pig-snout"></ellipse>
+            <circle cx="62.5" cy="45" r="1.5" class="pig-nostril"></circle>
+            <circle cx="67.5" cy="45" r="1.5" class="pig-nostril"></circle>
+            <!-- Pequeños pies -->
+            <ellipse cx="32" cy="80" rx="5" ry="7" class="pig-skin"></ellipse>
+            <ellipse cx="46" cy="81" rx="5" ry="7" class="pig-skin"></ellipse>
+            <ellipse cx="60" cy="80" rx="5" ry="7" class="pig-skin"></ellipse>
+            <ellipse cx="70" cy="78" rx="5" ry="7" class="pig-skin"></ellipse>
+        </svg>
+
+        <div class="cover-layout">
+            <div class="cover-decor-line"></div>
+            <div class="cover-text">
+                <h1>Porcicultura en Cifras:<br>Perspectivas 2025</h1>
+                <p>Análisis estratégico sobre la evolución de la carne de cerdo en Colombia y el panorama competitivo a nivel mundial.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Slide 2: Hito Histórico en Consumo (Estilo Oscuro) -->
+    <div class="slide-container slide-dark" id="slide2">
+        <h2 class="slide-title">Hito Histórico en Consumo</h2>
+        
+        <!-- SVG Cerdito en Diapositiva 2 (Seguro en esquina superior derecha) -->
+        <svg class="pig-mascot" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="88" rx="35" ry="8" fill="rgba(0,0,0,0.2)"></ellipse>
+            <path d="M 15,65 Q 8,55 12,45 Q 18,40 14,35" fill="none" stroke="#ff8da1" stroke-width="3" stroke-linecap="round"></path>
+            <ellipse cx="48" cy="58" rx="28" ry="24" class="pig-skin"></ellipse>
+            <circle cx="62" cy="42" r="20" class="pig-skin"></circle>
+            <path d="M 52,24 Q 44,10 49,18 Z" class="pig-ear-inner"></path>
+            <path d="M 69,22 Q 78,8 71,17 Z" class="pig-ear-inner"></path>
+            <circle cx="58" cy="36" r="2.5" class="pig-eye"></circle>
+            <circle cx="69" cy="36" r="2.5" class="pig-eye"></circle>
+            <ellipse cx="65" cy="45" rx="7.5" ry="5.5" class="pig-snout"></ellipse>
+            <circle cx="62.5" cy="45" r="1.5" class="pig-nostril"></circle>
+            <circle cx="67.5" cy="45" r="1.5" class="pig-nostril"></circle>
+            <ellipse cx="32" cy="80" rx="5" ry="7" class="pig-skin"></ellipse>
+            <ellipse cx="46" cy="81" rx="5" ry="7" class="pig-skin"></ellipse>
+            <ellipse cx="60" cy="80" rx="5" ry="7" class="pig-skin"></ellipse>
+            <ellipse cx="70" cy="78" rx="5" ry="7" class="pig-skin"></ellipse>
+        </svg>
+
+        <div class="content-area">
+            <div class="consumo-row">
+                <!-- Columna 1: Contraste Visual de Consumo 2020 vs 2025 -->
+                <div class="metrics-compare-container">
+                    <!-- Tarjeta Año 2020 -->
+                    <div class="metric-card-box">
+                        <span class="metric-tag">Año Histórico 2020</span>
+                        <div class="metric-number">10.8</div>
+                        <div class="metric-label">KG / Habitante / Año</div>
+                    </div>
+                    <!-- Tarjeta Año 2025 -->
+                    <div class="metric-card-box highlighted">
+                        <span class="metric-tag" style="background-color: #ffa1b5; color: #2e221c;">Récord Proyectado 2025</span>
+                        <div class="metric-number" style="color: #ffb6c1;">15.8</div>
+                        <div class="metric-label">KG / Habitante / Año</div>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Explicación Consolidada -->
+                <div class="consumo-info-box">
+                    <h3>Consumo Récord en Colombia</h3>
+                    <p>La carne de cerdo consolida su liderazgo absoluto como la proteína de mayor tasa de crecimiento acumulado en la mesa de los colombianos durante el último lustro.</p>
+                    <p>La estabilidad competitiva de precios frente a otras opciones de proteínas animales, sumada a los exigentes estándares de tecnificación de la industria nacional, impulsan este salto histórico de 5 kilos adicionales por habitante desde el 2020.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Slide 3: Proteínas en Colombia 2020 vs 2025 (Gráfica Comparativa Lado a Lado) -->
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title">Proteínas en Colombia: 2020 vs 2025</h2>
+
+        <!-- SVG Cerdito en Diapositiva 3 (Seguro en esquina superior derecha) -->
+        <svg class="pig-mascot" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="88" rx="35" ry="8" fill="rgba(0,0,0,0.1)"></ellipse>
+            <ellipse cx="50" cy="58" rx="25" ry="22" class="pig-skin"></ellipse>
+            <circle cx="50" cy="38" r="18" class="pig-skin"></circle>
+            <path d="M 40,24 Q 32,10 37,18 Z" class="pig-ear-inner"></path>
+            <path d="M 60,24 Q 68,10 63,18 Z" class="pig-ear-inner"></path>
+            <circle cx="45" cy="34" r="2" class="pig-eye"></circle>
+            <circle cx="55" cy="34" r="2" class="pig-eye"></circle>
+            <ellipse cx="50" cy="41" rx="6.5" ry="4.5" class="pig-snout"></ellipse>
+            <circle cx="48" cy="41" r="1" class="pig-nostril"></circle>
+            <circle cx="52" cy="41" r="1" class="pig-nostril"></circle>
+            <ellipse cx="38" cy="80" rx="4.5" ry="6.5" class="pig-skin"></ellipse>
+            <ellipse cx="62" cy="80" rx="4.5" ry="6.5" class="pig-skin"></ellipse>
+        </svg>
+
+        <div class="content-area">
+            <div class="proteins-comparison">
+                <!-- GRÁFICA NUEVA: Año 2020 -->
+                <div class="chart-box-protein">
+                    <div class="chart-box-title">
+                        <i class="fa-solid fa-clock-rotate-left" style="color: #8d756c;"></i> Consumo 2020
+                    </div>
+                    <div class="chart-visual-row">
+                        <svg class="pie-chart-svg" viewBox="0 0 36 36">
+                            <!-- Pollo: 47% (stroke-dasharray="47 53") -->
+                            <circle cx="18" cy="18" r="15.915" fill="none" stroke="#844338" stroke-width="4.1" stroke-dasharray="47 53" stroke-dashoffset="100"></circle>
+                            <!-- Res: 24% (stroke-dasharray="24 76") -->
+                            <circle cx="18" cy="18" r="15.915" fill="none" stroke="#d5715b" stroke-width="4.1" stroke-dasharray="24 76" stroke-dashoffset="53"></circle>
+                            <!-- Cerdo: 17% (stroke-dasharray="17 83") -->
+                            <circle cx="18" cy="18" r="15.915" fill="none" stroke="#eebf7a" stroke-width="4.1" stroke-dasharray="17 83" stroke-dashoffset="29"></circle>
+                            <!-- Pescado/Otros: 12% (stroke-dasharray="12 88") -->
+                            <circle cx="18" cy="18" r="15.915" fill="none" stroke="#c0b1a5" stroke-width="4.1" stroke-dasharray="12 88" stroke-dashoffset="12"></circle>
+                        </svg>
+                        <ul class="protein-legend-list">
+                            <li class="legend-item-p">
+                                <div class="legend-color-dot" style="background-color: #844338;"></div> Pollo (47%)
+                            </li>
+                            <li class="legend-item-p">
+                                <div class="legend-color-dot" style="background-color: #d5715b;"></div> Carne de Res (24%)
+                            </li>
+                            <li class="legend-item-p">
+                                <div class="legend-color-dot" style="background-color: #eebf7a;"></div> Carne de Cerdo (17%)
+                            </li>
+                            <li class="legend-item-p">
+                                <div class="legend-color-dot" style="background-color: #c0b1a5;"></div> Pescado y Otros (12%)
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- GRÁFICA ORIGINAL: Año 2025 -->
+                <div class="chart-box-protein">
+                    <div class="chart-box-title">
+                        <i class="fa-solid fa-circle-check" style="color: #e06a55;"></i> Consumo 2025 (Estimado)
+                    </div>
+                    <div class="chart-visual-row">
+                        <svg class="pie-chart-svg" viewBox="0 0 36 36">
+                            <!-- Pollo: 45% -->
+                            <circle cx="18" cy="18" r="15.915" fill="none" stroke="#844338" stroke-width="4.1" stroke-dasharray="45 55" stroke-dashoffset="100"></circle>
+                            <!-- Res: 22% -->
+                            <circle cx="18" cy="18" r="15.915" fill="none" stroke="#d5715b" stroke-width="4.1" stroke-dasharray="22 78" stroke-dashoffset="55"></circle>
+                            <!-- Cerdo: 21% -->
+                            <circle cx="18" cy="18" r="15.915" fill="none" stroke="#eebf7a" stroke-width="4.1" stroke-dasharray="21 79" stroke-dashoffset="33"></circle>
+                            <!-- Pescado/Otros: 12% -->
+                            <circle cx="18" cy="18" r="15.915" fill="none" stroke="#c0b1a5" stroke-width="4.1" stroke-dasharray="12 88" stroke-dashoffset="12"></circle>
+                        </svg>
+                        <ul class="protein-legend-list">
+                            <li class="legend-item-p">
+                                <div class="legend-color-dot" style="background-color: #844338;"></div> Pollo (45%)
+                            </li>
+                            <li class="legend-item-p">
+                                <div class="legend-color-dot" style="background-color: #d5715b;"></div> Carne de Res (22%)
+                            </li>
+                            <li class="legend-item-p">
+                                <div class="legend-color-dot" style="background-color: #eebf7a;"></div> Carne de Cerdo (21%)
+                            </li>
+                            <li class="legend-item-p">
+                                <div class="legend-color-dot" style="background-color: #c0b1a5;"></div> Pescado y Otros (12%)
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="proteins-footer">
+                *Estimación de participación porcentual de consumo basada en toneladas totales. Note el crecimiento de la Carne de Cerdo (+4%).
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Slide 4: Producción de Carne de Cerdo (Línea de Tendencia) -->
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">Producción de Carne de Cerdo</h2>
+
+        <!-- SVG Cerdito en Diapositiva 4 (Seguro en esquina superior derecha) -->
+        <svg class="pig-mascot" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="88" rx="35" ry="8" fill="rgba(0,0,0,0.1)"></ellipse>
+            <path d="M 15,65 Q 8,55 12,45 Q 18,40 14,35" fill="none" stroke="#ff8da1" stroke-width="3" stroke-linecap="round"></path>
+            <ellipse cx="48" cy="58" rx="28" ry="24" class="pig-skin"></ellipse>
+            <circle cx="62" cy="42" r="20" class="pig-skin"></circle>
+            <path d="M 52,24 Q 44,10 49,18 Z" class="pig-ear-inner"></path>
+            <path d="M 69,22 Q 78,8 71,17 Z" class="pig-ear-inner"></path>
+            <circle cx="58" cy="36" r="2.5" class="pig-eye"></circle>
+            <circle cx="69" cy="36" r="2.5" class="pig-eye"></circle>
+            <ellipse cx="65" cy="45" rx="7.5" ry="5.5" class="pig-snout"></ellipse>
+            <ellipse cx="32" cy="80" rx="5" ry="7" class="pig-skin"></ellipse>
+            <ellipse cx="46" cy="81" rx="5" ry="7" class="pig-skin"></ellipse>
+        </svg>
+
+        <div class="content-area">
+            <div class="line-chart-area">
+                <svg viewBox="0 0 1000 320" style="width:100%; overflow:visible;">
+                    <!-- Grid Lines -->
+                    <line x1="50" y1="260" x2="950" y2="260" stroke="#f0e9e2" stroke-width="2"></line>
+                    <line x1="50" y1="200" x2="950" y2="200" stroke="#f0e9e2" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                    <line x1="50" y1="140" x2="950" y2="140" stroke="#f0e9e2" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                    <line x1="50" y1="80" x2="950" y2="80" stroke="#f0e9e2" stroke-width="1.5" stroke-dasharray="4 4"></line>
+
+                    <!-- Area Fill under line -->
+                    <path d="M 50,260 L 50,230 L 230,221 L 410,195 L 590,177 L 770,131 L 950,110 L 950,260 Z" fill="rgba(224,106,85,0.08)"></path>
+
+                    <!-- Trend Line -->
+                    <polyline points="50,230 230,221 410,195 590,177 770,131 950,110" fill="none" stroke="#8d3927" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+                    <!-- Data Circles & Labels -->
+                    <!-- 2020 -->
+                    <circle cx="50" cy="230" r="7" fill="#fff" stroke="#8d3927" stroke-width="3"></circle>
+                    <text x="50" y="200" font-family="'Plus Jakarta Sans'" font-size="16" font-weight="700" fill="#2e221c" text-anchor="middle">480k t</text>
+                    <text x="50" y="290" font-family="'Plus Jakarta Sans'" font-size="15" font-weight="600" fill="#8d756c" text-anchor="middle">2020</text>
+
+                    <!-- 2021 -->
+                    <circle cx="230" cy="221" r="7" fill="#fff" stroke="#8d3927" stroke-width="3"></circle>
+                    <text x="230" y="191" font-family="'Plus Jakarta Sans'" font-size="16" font-weight="700" fill="#2e221c" text-anchor="middle">491k t</text>
+                    <text x="230" y="290" font-family="'Plus Jakarta Sans'" font-size="15" font-weight="600" fill="#8d756c" text-anchor="middle">2021</text>
+
+                    <!-- 2022 -->
+                    <circle cx="410" cy="195" r="7" fill="#fff" stroke="#8d3927" stroke-width="3"></circle>
+                    <text x="410" y="165" font-family="'Plus Jakarta Sans'" font-size="16" font-weight="700" fill="#2e221c" text-anchor="middle">526k t</text>
+                    <text x="410" y="290" font-family="'Plus Jakarta Sans'" font-size="15" font-weight="600" fill="#8d756c" text-anchor="middle">2022</text>
+
+                    <!-- 2023 -->
+                    <circle cx="590" cy="177" r="7" fill="#fff" stroke="#8d3927" stroke-width="3"></circle>
+                    <text x="590" y="147" font-family="'Plus Jakarta Sans'" font-size="16" font-weight="700" fill="#2e221c" text-anchor="middle">550k t</text>
+                    <text x="590" y="290" font-family="'Plus Jakarta Sans'" font-size="15" font-weight="600" fill="#8d756c" text-anchor="middle">2023</text>
+
+                    <!-- 2024 -->
+                    <circle cx="770" cy="131" r="7" fill="#fff" stroke="#8d3927" stroke-width="3"></circle>
+                    <text x="770" y="101" font-family="'Plus Jakarta Sans'" font-size="16" font-weight="700" fill="#2e221c" text-anchor="middle">608k t</text>
+                    <text x="770" y="290" font-family="'Plus Jakarta Sans'" font-size="15" font-weight="600" fill="#8d756c" text-anchor="middle">2024</text>
+
+                    <!-- 2025 -->
+                    <circle cx="950" cy="110" r="7" fill="#fff" stroke="#8d3927" stroke-width="3"></circle>
+                    <text x="950" y="80" font-family="'Plus Jakarta Sans'" font-size="16" font-weight="700" fill="#2e221c" text-anchor="middle">635k t</text>
+                    <text x="950" y="290" font-family="'Plus Jakarta Sans'" font-size="15" font-weight="600" fill="#8d756c" text-anchor="middle">2025</text>
+                </svg>
+            </div>
+            <div class="chart-footnote">
+                *Crecimiento sostenido nacional acumulado superior al 32% desde el año 2020.
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Slide 5: Valor de la Producción de Cerdo -->
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title">Valor de la Producción de Cerdo</h2>
+
+        <!-- SVG Cerdito en Diapositiva 5 (Seguro en esquina superior derecha) -->
+        <svg class="pig-mascot" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="88" rx="35" ry="8" fill="rgba(0,0,0,0.1)"></ellipse>
+            <path d="M 15,65 Q 8,55 12,45 Q 18,40 14,35" fill="none" stroke="#ff8da1" stroke-width="3" stroke-linecap="round"></path>
+            <ellipse cx="48" cy="58" rx="28" ry="24" class="pig-skin"></ellipse>
+            <circle cx="62" cy="42" r="20" class="pig-skin"></circle>
+            <path d="M 52,24 Q 44,10 49,18 Z" class="pig-ear-inner"></path>
+            <path d="M 69,22 Q 78,8 71,17 Z" class="pig-ear-inner"></path>
+            <circle cx="58" cy="36" r="2.5" class="pig-eye"></circle>
+            <circle cx="69" cy="36" r="2.5" class="pig-eye"></circle>
+            <ellipse cx="65" cy="45" rx="7.5" ry="5.5" class="pig-snout"></ellipse>
+            <ellipse cx="32" cy="80" rx="5" ry="7" class="pig-skin"></ellipse>
+            <ellipse cx="46" cy="81" rx="5" ry="7" class="pig-skin"></ellipse>
+        </svg>
+
+        <div class="content-area">
+            <div class="bar-chart-area">
+                <div class="hbar-row">
+                    <div class="hbar-year">2020</div>
+                    <div class="hbar-track"><div class="hbar-fill" style="width: 59.1%;">COP 6.8 Billones</div></div>
+                </div>
+                <div class="hbar-row">
+                    <div class="hbar-year">2021</div>
+                    <div class="hbar-track"><div class="hbar-fill" style="width: 65.2%;">COP 7.5 Billones</div></div>
+                </div>
+                <div class="hbar-row">
+                    <div class="hbar-year">2022</div>
+                    <div class="hbar-track"><div class="hbar-fill" style="width: 77.4%;">COP 8.9 Billones</div></div>
+                </div>
+                <div class="hbar-row">
+                    <div class="hbar-year">2023</div>
+                    <div class="hbar-track"><div class="hbar-fill" style="width: 85.2%;">COP 9.8 Billones</div></div>
+                </div>
+                <div class="hbar-row">
+                    <div class="hbar-year">2024</div>
+                    <div class="hbar-track"><div class="hbar-fill" style="width: 94.7%;">COP 10.9 Billones</div></div>
+                </div>
+                <div class="hbar-row">
+                    <div class="hbar-year">2025</div>
+                    <div class="hbar-track"><div class="hbar-fill" style="width: 100%;">COP 11.5 Billones</div></div>
+                </div>
+            </div>
+            <div class="chart-footnote">
+                *Valor nominal sectorial en la economía del agro colombiano.
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Slide 6: Top 10 Departamentos Productores 2025 -->
+    <div class="slide-container" id="slide6">
+        <h2 class="slide-title">Top 10 Departamentos Productores 2025</h2>
+
+        <!-- SVG Cerdito en Diapositiva 6 (Seguro en esquina superior derecha) -->
+        <svg class="pig-mascot" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="88" rx="35" ry="8" fill="rgba(0,0,0,0.1)"></ellipse>
+            <circle cx="50" cy="58" rx="25" ry="22" class="pig-skin"></circle>
+            <circle cx="50" cy="38" r="18" class="pig-skin"></circle>
+            <path d="M 40,24 Q 32,10 37,18 Z" class="pig-ear-inner"></path>
+            <path d="M 60,24 Q 68,10 63,18 Z" class="pig-ear-inner"></path>
+            <circle cx="45" cy="34" r="2" class="pig-eye"></circle>
+            <circle cx="55" cy="34" r="2" class="pig-eye"></circle>
+            <ellipse cx="50" cy="41" rx="6.5" ry="4.5" class="pig-snout"></ellipse>
+        </svg>
+
+        <div class="content-area">
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 120px;">Rango</th>
+                            <th>Departamento</th>
+                            <th style="text-align: right;">Participación (%)</th>
+                            <th style="text-align: right; padding-right: 40px;">Toneladas Estimadas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge-rank">1</span></td>
+                            <td><strong>Antioquia</strong></td>
+                            <td style="text-align: right; font-weight: bold; color: #8d3927;">42.4%</td>
+                            <td style="text-align: right; padding-right: 40px;">269,240</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-rank">2</span></td>
+                            <td>Bogotá D.C. (Beneficio)</td>
+                            <td style="text-align: right;">15.5%</td>
+                            <td style="text-align: right; padding-right: 40px;">98,420</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-rank">3</span></td>
+                            <td>Valle del Cauca</td>
+                            <td style="text-align: right;">15.3%</td>
+                            <td style="text-align: right; padding-right: 40px;">97,150</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-rank">4</span></td>
+                            <td>Meta</td>
+                            <td style="text-align: right;">9.7%</td>
+                            <td style="text-align: right; padding-right: 40px;">61,590</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-rank">5</span></td>
+                            <td>Risaralda</td>
+                            <td style="text-align: right;">6.5%</td>
+                            <td style="text-align: right; padding-right: 40px;">41,270</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-rank">6</span></td>
+                            <td>Atlántico</td>
+                            <td style="text-align: right;">4.4%</td>
+                            <td style="text-align: right; padding-right: 40px;">27,940</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-rank">7</span></td>
+                            <td>Quindío</td>
+                            <td style="text-align: right;">1.4%</td>
+                            <td style="text-align: right; padding-right: 40px;">8,890</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Slide 7: Top 10 Productores Mundiales 2025 -->
+    <div class="slide-container" id="slide7">
+        <h2 class="slide-title">Top 10 Productores Mundiales 2025</h2>
+
+        <!-- SVG Cerdito en Diapositiva 7 (Seguro en esquina superior derecha) -->
+        <svg class="pig-mascot" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="88" rx="35" ry="8" fill="rgba(0,0,0,0.1)"></ellipse>
+            <path d="M 15,65 Q 8,55 12,45 Q 18,40 14,35" fill="none" stroke="#ff8da1" stroke-width="3" stroke-linecap="round"></path>
+            <ellipse cx="48" cy="58" rx="28" ry="24" class="pig-skin"></ellipse>
+            <circle cx="62" cy="42" r="20" class="pig-skin"></circle>
+            <path d="M 52,24 Q 44,10 49,18 Z" class="pig-ear-inner"></path>
+            <path d="M 69,22 Q 78,8 71,17 Z" class="pig-ear-inner"></path>
+            <circle cx="58" cy="36" r="2.5" class="pig-eye"></circle>
+            <circle cx="69" cy="36" r="2.5" class="pig-eye"></circle>
+            <ellipse cx="65" cy="45" rx="7.5" ry="5.5" class="pig-snout"></ellipse>
+            <ellipse cx="32" cy="80" rx="5" ry="7" class="pig-skin"></ellipse>
+            <ellipse cx="46" cy="81" rx="5" ry="7" class="pig-skin"></ellipse>
+        </svg>
+
+        <div class="content-area">
+            <!-- KPI CARDS ADICIONALES (Solicitadas para esta Diapositiva) -->
+            <div class="kpi-row-extra">
+                <!-- KPI Producción Total Mundial 2025 -->
+                <div class="kpi-card-mini">
+                    <div class="kpi-mini-text">
+                        <h4>Producción Mundial Total (2025)</h4>
+                        <div class="kpi-num">103.5 Millones T</div>
+                    </div>
+                    <i class="fa-solid fa-earth-americas"></i>
+                </div>
+
+                <!-- KPI Producción Total Colombia 2025 -->
+                <div class="kpi-card-mini">
+                    <div class="kpi-mini-text">
+                        <h4>Producción Total Colombia (2025)</h4>
+                        <div class="kpi-num">635,000 Toneladas</div>
+                    </div>
+                    <i class="fa-solid fa-flag"></i>
+                </div>
+            </div>
+
+            <!-- Tabla de Datos Principal -->
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 110px;">Posición</th>
+                            <th>País / Región</th>
+                            <th style="text-align: right;">Producción 2025 (M de Toneladas)</th>
+                            <th style="padding-left: 50px;">Mercado Representativo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge-rank" style="background-color: #8d3927;">1</span></td>
+                            <td><strong>China</strong></td>
+                            <td style="text-align: right; font-weight: bold; color: #8d3927;">55.5</td>
+                            <td style="padding-left: 50px;">Mayor consumidor global</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-rank">2</span></td>
+                            <td>Unión Europea</td>
+                            <td style="text-align: right;">20.8</td>
+                            <td style="padding-left: 50px;">Alta tecnificación y exportación</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-rank">3</span></td>
+                            <td>Estados Unidos</td>
+                            <td style="text-align: right;">12.7</td>
+                            <td style="padding-left: 50px;">Exportador premium líder</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-rank">4</span></td>
+                            <td>Brasil</td>
+                            <td style="text-align: right;">4.9</td>
+                            <td style="padding-left: 50px;">Crecimiento constante de piaras</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge-rank">5</span></td>
+                            <td>Rusia</td>
+                            <td style="text-align: right;">4.1</td>
+                            <td style="padding-left: 50px;">Consolidación de autoabastecimiento</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Slide 8: Top 10 Consumo Global Per Cápita -->
+    <div class="slide-container" id="slide8">
+        <h2 class="slide-title">Top 10 Consumo Global Per Cápita</h2>
+
+        <!-- SVG Cerdito en Diapositiva 8 (Seguro en esquina superior derecha) -->
+        <svg class="pig-mascot" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="88" rx="35" ry="8" fill="rgba(0,0,0,0.1)"></ellipse>
+            <path d="M 15,65 Q 8,55 12,45 Q 18,40 14,35" fill="none" stroke="#ff8da1" stroke-width="3" stroke-linecap="round"></path>
+            <ellipse cx="48" cy="58" rx="28" ry="24" class="pig-skin"></ellipse>
+            <circle cx="62" cy="42" r="20" class="pig-skin"></circle>
+            <path d="M 52,24 Q 44,10 49,18 Z" class="pig-ear-inner"></path>
+            <path d="M 69,22 Q 78,8 71,17 Z" class="pig-ear-inner"></path>
+            <circle cx="58" cy="36" r="2.5" class="pig-eye"></circle>
+            <circle cx="69" cy="36" r="2.5" class="pig-eye"></circle>
+            <ellipse cx="65" cy="45" rx="7.5" ry="5.5" class="pig-snout"></ellipse>
+            <ellipse cx="32" cy="80" rx="5" ry="7" class="pig-skin"></ellipse>
+            <ellipse cx="46" cy="81" rx="5" ry="7" class="pig-skin"></ellipse>
+        </svg>
+
+        <div class="content-area">
+            <div class="global-cards-layout">
+                <!-- Columna 1: Líderes Absolutos -->
+                <div class="global-card">
+                    <h3><i class="fa-solid fa-trophy" style="color: #e06a55;"></i> Líderes Absolutos</h3>
+                    <ul class="global-list">
+                        <li>
+                            <span class="country">1. Hong Kong</span>
+                            <span class="value">~58.0 kg / hab / año</span>
+                        </li>
+                        <li>
+                            <span class="country">2. China</span>
+                            <span class="value">~40.0 kg / hab / año</span>
+                        </li>
+                        <li>
+                            <span class="country">3. Taiwán</span>
+                            <span class="value">~36.0 kg / hab / año</span>
+                        </li>
+                        <li>
+                            <span class="country">4. Corea del Sur</span>
+                            <span class="value">~33.0 kg / hab / año</span>
+                        </li>
+                        <li>
+                            <span class="country">5. Unión Europea</span>
+                            <span class="value">~31.0 kg / hab / año</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Columna 2: Mercados en Consolidación -->
+                <div class="global-card">
+                    <h3><i class="fa-solid fa-chart-line" style="color: #a04a38;"></i> Mercados en Consolidación</h3>
+                    <ul class="global-list">
+                        <li>
+                            <span class="country">6. Bielorrusia</span>
+                            <span class="value">~29.0 kg / hab / año</span>
+                        </li>
+                        <li>
+                            <span class="country">7. Vietnam</span>
+                            <span class="value">~28.0 kg / hab / año</span>
+                        </li>
+                        <li>
+                            <span class="country">8. Estados Unidos</span>
+                            <span class="value">~24.0 kg / hab / año</span>
+                        </li>
+                        <li>
+                            <span class="country">9. Rusia</span>
+                            <span class="value">~23.0 kg / hab / año</span>
+                        </li>
+                        <li>
+                            <span class="country">10. Japón</span>
+                            <span class="value">~20.0 kg / hab / año</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Slide 9: Proyección e Innovación Sectorial -->
+    <div class="slide-container" id="slide9">
+        <h2 class="slide-title">Proyección e Innovación Sectorial</h2>
+
+        <!-- SVG Cerdito en Diapositiva 9 (Seguro en esquina superior derecha) -->
+        <svg class="pig-mascot" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="88" rx="35" ry="8" fill="rgba(0,0,0,0.1)"></ellipse>
+            <path d="M 15,65 Q 8,55 12,45 Q 18,40 14,35" fill="none" stroke="#ff8da1" stroke-width="3" stroke-linecap="round"></path>
+            <ellipse cx="48" cy="58" rx="28" ry="24" class="pig-skin"></ellipse>
+            <circle cx="62" cy="42" r="20" class="pig-skin"></circle>
+            <path d="M 52,24 Q 44,10 49,18 Z" class="pig-ear-inner"></path>
+            <path d="M 69,22 Q 78,8 71,17 Z" class="pig-ear-inner"></path>
+            <circle cx="58" cy="36" r="2.5" class="pig-eye"></circle>
+            <circle cx="69" cy="36" r="2.5" class="pig-eye"></circle>
+            <ellipse cx="65" cy="45" rx="7.5" ry="5.5" class="pig-snout"></ellipse>
+            <ellipse cx="32" cy="80" rx="5" ry="7" class="pig-skin"></ellipse>
+            <ellipse cx="46" cy="81" rx="5" ry="7" class="pig-skin"></ellipse>
+        </svg>
+
+        <div class="content-area">
+            <div class="proyeccion-grid">
+                <!-- Bullets con Iconos -->
+                <div class="bullets-container">
+                    <div class="bullet-item-box">
+                        <div class="bullet-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="bullet-text">
+                            <h3>Alta Bioseguridad</h3>
+                            <p>Certificaciones rigurosas y estatus libres de enfermedades clave para blindar la producción.</p>
+                        </div>
+                    </div>
+                    <div class="bullet-item-box">
+                        <div class="bullet-icon"><i class="fa-solid fa-leaf"></i></div>
+                        <div class="bullet-text">
+                            <h3>Sostenibilidad Integral</h3>
+                            <p>Transición ecológica responsable hacia la porcicultura circular y biodigestores avanzados.</p>
+                        </div>
+                    </div>
+                    <div class="bullet-item-box">
+                        <div class="bullet-icon"><i class="fa-solid fa-dna"></i></div>
+                        <div class="bullet-text">
+                            <h3>Eficiencia Nutricional</h3>
+                            <p>Optimización genética de vanguardia para garantizar una mejor conversión alimenticia.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marco de Imagen de la Granja -->
+                <div class="image-right-frame">
+                    <img alt="Instalaciones de granja porcina moderna y limpia" src="https://daily.jstor.org/wp-content/uploads/2018/10/pig_pen_resized_2_1050x700.jpg">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- CONTROLES FLOTANTES DE LA PRESENTACIÓN (Sin el indicador que decía Diapo 1 / 0) -->
+    <div class="presentation-controls">
+        <button class="nav-btn" onclick="navigateSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="nav-btn" onclick="navigateSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Script de Navegación Interactiva -->
+    <script>
+        const slides = document.querySelectorAll('.slide-container');
+        let currentSlideIndex = 0;
+
+        function navigateSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex < 0) currentSlideIndex = 0;
+            if (currentSlideIndex >= slides.length) currentSlideIndex = slides.length - 1;
+
+            // Scroll suave hacia la diapositiva activa
+            slides[currentSlideIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Detectar teclas de dirección
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                e.preventDefault();
+                navigateSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                navigateSlide(-1);
+            }
+        });
+
+        // Actualizar tracker al hacer scroll manual
+        window.addEventListener('scroll', () => {
+            let index = 0;
+            let minDistance = Infinity;
+            slides.forEach((slide, i) => {
+                const rect = slide.getBoundingClientRect();
+                const dist = Math.abs(rect.top);
+                if (dist < minDistance) {
+                    minDistance = dist;
+                    index = i;
+                }
+            });
+            if (currentSlideIndex !== index) {
+                currentSlideIndex = index;
+            }
+        });
+    </script>
+
+    <!-- Atribución de imágenes -->
+    <div class="slide-container slide-attributions" id="slide-attributions-1">
+        <h2 class="slide-title">Fuentes de Imágenes</h2>
+        <div class="content-area">
+            <ul class="attribution-list">
+                <li class="attribution-list__item">
+                    <div class="attribution__thumbnail">
+                        <img class="attribution__thumbnail__image" src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTMXjVMyzxiqnKthM4or82UEjTY9LDEC74VrRifoV9FNRRIsX_AX_nZSjST6vM8" alt="Miniatura daily.jstor.org">
+                    </div>
+                    <div class="attribution__details">
+                        <p class="attribution__raw-url">https://daily.jstor.org/wp-content/uploads/2018/10/pig_pen_resized_2_1050x700.jpg</p>
+                        <p class="attribution__title">Source: <a href="https://daily.jstor.org/build-better-pig/" target="_blank" class="attribution__link">daily.jstor.org</a></p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
